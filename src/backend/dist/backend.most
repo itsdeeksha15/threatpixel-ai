@@ -1,0 +1,62 @@
+// Version: 1.0.0
+type DetectionResult__896119499 =
+  {
+    anomalyScore : Float;
+    confidence : Float;
+    details : Text;
+    suspiciousRegions : [(Nat, Nat, Nat, Nat)];
+    technique : DetectionTechnique__139270977
+  };
+type DetectionTechnique__139270977 =
+  {#DCT; #FileAppending; #LSB; #Metadata; #PaletteBased; #SpreadSpectrum};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type MitigationRecord__935350244 =
+  {
+    appliedAt : Timestamp__301639476;
+    notes : Text;
+    scanId : ScanId__198292568;
+    technique : Text
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type RiskLevel__490754723 = {#High; #Low; #Medium};
+type ScanId__198292568 = Text;
+type ScanLog__262404784 =
+  {
+    aiExplanation : ?Text;
+    chainIndex : Nat;
+    detections : [DetectionResult__896119499];
+    filename : Text;
+    id : ScanId__198292568;
+    imageHash : Text;
+    overallConfidence : Float;
+    previousHash : Text;
+    riskLevel : RiskLevel__490754723;
+    timestamp : Timestamp__301639476
+  };
+type Timestamp__301639476 = Int;
+actor {
+  stable mitigations :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?MitigationRecord__935350244]];
+      var elementIndex : Nat__490723111
+    };
+  stable scanLogs :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ScanLog__262404784]];
+      var elementIndex : Nat__490723111
+    };
+  stable state :
+    {
+      mitigations : List__415060402<MitigationRecord__935350244>;
+      scanLogs : List__415060402<ScanLog__262404784>
+    }
+};

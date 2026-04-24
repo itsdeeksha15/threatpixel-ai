@@ -1,0 +1,22 @@
+{
+  "overview": "ThreatPixel AI is a full-stack cybersecurity platform for detecting, analyzing, and mitigating hidden data in images (steganography). It uses pixel-level analysis algorithms, AI-powered threat explanation via Groq, and provides multiple mitigation strategies for cleaning compromised images.",
+  "features": [
+    "Image upload and steganography scanning",
+    "6 detection techniques: LSB, DCT, Metadata, Palette-based, Spread Spectrum, File Appending",
+    "AI threat explanation via Groq API",
+    "Heatmap visualization of suspicious regions",
+    "6 mitigation techniques with before/after comparison",
+    "Hidden data extraction and display",
+    "Immutable scan logging with SHA-256 hashing",
+    "Risk level dashboard with confidence scores"
+  ],
+  "category": "security",
+  "tags": [
+    "cybersecurity",
+    "steganography",
+    "ai",
+    "image-analysis",
+    "threat-detection"
+  ],
+  "last_updated": "2026-04-24T09:59:56.574Z"
+}

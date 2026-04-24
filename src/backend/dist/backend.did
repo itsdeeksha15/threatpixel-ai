@@ -1,0 +1,93 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type ScanLog = 
+ record {
+   aiExplanation: opt text;
+   chainIndex: nat;
+   detections: vec DetectionResult;
+   filename: text;
+   id: ScanId;
+   imageHash: text;
+   overallConfidence: float64;
+   previousHash: text;
+   riskLevel: RiskLevel;
+   timestamp: Timestamp;
+ };
+type ScanId = text;
+type RiskLevel = 
+ variant {
+   High;
+   Low;
+   Medium;
+ };
+type OpResult = 
+ variant {
+   err: text;
+   ok: text;
+ };
+type MitigationRecord = 
+ record {
+   appliedAt: Timestamp;
+   notes: text;
+   scanId: ScanId;
+   technique: text;
+ };
+type GroqResponse = 
+ variant {
+   error: text;
+   success: text;
+ };
+type DetectionTechnique = 
+ variant {
+   DCT;
+   FileAppending;
+   LSB;
+   Metadata;
+   PaletteBased;
+   SpreadSpectrum;
+ };
+type DetectionResult = 
+ record {
+   anomalyScore: float64;
+   confidence: float64;
+   details: text;
+   suspiciousRegions: vec record {
+                            nat;
+                            nat;
+                            nat;
+                            nat;
+                          };
+   technique: DetectionTechnique;
+ };
+service : {
+  clearLogs: () -> ();
+  explainThreat: (detectionSummary: text, riskLevel: text, techniques:
+   text) -> (GroqResponse);
+  getChainLength: () -> (nat) query;
+  getScanLog: (id: ScanId) -> (opt ScanLog) query;
+  getScanLogs: () -> (vec ScanLog) query;
+  storeMitigation: ("record": MitigationRecord) -> (OpResult);
+  storeScanLog: (log: ScanLog) -> (OpResult);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}
